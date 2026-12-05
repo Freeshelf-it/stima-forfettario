@@ -408,5 +408,7 @@ function aggiorna() {
 aggiorna();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
+<!-- Contatore anonimo di FreeShelf: solo visite e utilizzi, niente cookie né dati personali (vedi https://freeshelf-it.github.io/conta.js) -->
+<script src="/conta.js" data-app="stima-forfettario" defer></script>
 </body>
 </html>
