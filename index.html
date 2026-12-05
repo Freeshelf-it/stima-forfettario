@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stima Forfettario – Quanto ti resta con la partita IVA forfettaria (regole 2026)</title>
+<meta name="description" content="Una stima gratuita di imposta, contributi INPS e netto per chi ha la partita IVA in regime forfettario, con il calcolo visibile, le scadenze e le fonti ufficiali. Non sostituisce un commercialista.">
+<meta name="theme-color" content="#14232b">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stima Forfettario – quanto ti resta davvero">
+<meta property="og:description" content="Imposta, contributi INPS, netto e scadenze per la partita IVA forfettaria. Gratis, con le fonti ufficiali.">
+<meta property="og:image" content="https://freeshelf-it.github.io/stima-forfettario/anteprima.jpg">
+<meta property="og:url" content="https://freeshelf-it.github.io/stima-forfettario/">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stima Forfettario – quanto ti resta davvero">
+<meta name="twitter:description" content="Imposta, contributi INPS, netto e scadenze per la partita IVA forfettaria. Gratis, con le fonti ufficiali.">
+<meta name="twitter:image" content="https://freeshelf-it.github.io/stima-forfettario/anteprima.jpg">
+<style>
+@font-face { font-family: "Public Sans"; src: url("vendor/font/public-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("vendor/font/public-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("vendor/font/public-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+:root {
+  --carta: #eef2f0;
+  --foglio: #ffffff;
+  --inchiostro: #14232b;
+  --tenue: #55666d;
+  --linea: #d3dcd8;
+  --tuoi: #17815a;
+  --contributi: #2c5fd1;
+  --tasse: #d9512b;
+  --avviso: #f6d24a;
+  --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--carta); color: var(--inchiostro); font: 17px/1.55 var(--font); font-variant-numeric: tabular-nums; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--contributi); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--contributi); }
+.nascosto { display: none !important; }
+.contenitore { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+.patto { background: var(--avviso); border-bottom: 1px solid #d8b52c; }
+.patto p { margin: 0; padding: 10px 0; font-size: .95rem; }
+.patto b { font-weight: 800; }
+
+.testata { display: flex; align-items: center; gap: 12px; padding: 18px 0 6px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--inchiostro); text-decoration: none; }
+.logo img { width: 34px; height: 34px; }
+.testata .scaffale { margin-left: auto; font-size: .9rem; color: var(--tenue); }
+
+.intro { padding: 18px 0 26px; max-width: 760px; }
+.intro h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.08; margin: 0 0 .35em; font-weight: 800; letter-spacing: -.02em; }
+.intro p { margin: 0; color: #34454c; font-size: 1.1rem; max-width: 60ch; }
+
+.lavoro { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 28px; align-items: start; }
+
+/* domande */
+.domande { display: grid; gap: 14px; }
+.domanda { background: var(--foglio); border: 1px solid var(--linea); border-radius: 12px; padding: 18px 20px; }
+.domanda > h2 { font-size: 1.08rem; margin: 0 0 4px; font-weight: 800; display: flex; gap: 10px; align-items: baseline; }
+.domanda > h2 .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--inchiostro); color: #fff; font-size: .82rem; display: inline-grid; place-items: center; transform: translateY(-2px); }
+.domanda .aiuto { color: var(--tenue); font-size: .93rem; margin: 0 0 12px 36px; }
+.domanda .corpo { margin-left: 36px; }
+.opzioni { display: grid; gap: 8px; }
+.opzione { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; border: 1.5px solid var(--linea); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: #fbfcfc; }
+.opzione:hover { border-color: #9fb0aa; }
+.opzione:has(input:checked) { border-color: var(--inchiostro); background: #f4f7f6; box-shadow: inset 0 0 0 1px var(--inchiostro); }
+.opzione input { margin: 4px 0 0; accent-color: var(--inchiostro); width: 18px; height: 18px; }
+.opzione b { display: block; font-weight: 600; }
+.opzione small { display: block; color: var(--tenue); font-size: .86rem; line-height: 1.4; }
+.opzione .pct { font-weight: 800; font-size: .95rem; padding: .1em .5em; border-radius: 6px; background: #e3eae7; white-space: nowrap; }
+.altre-attivita summary { cursor: pointer; color: var(--contributi); font-weight: 600; margin-top: 8px; font-size: .95rem; }
+.altre-attivita[open] summary { margin-bottom: 8px; }
+.euro { display: flex; align-items: center; border: 1.5px solid var(--linea); border-radius: 10px; background: #fbfcfc; max-width: 320px; }
+.euro:focus-within { border-color: var(--inchiostro); }
+.euro span { padding: 0 4px 0 14px; color: var(--tenue); font-weight: 600; }
+.euro input { border: 0; background: transparent; padding: 12px 14px 12px 4px; font-size: 1.35rem; font-weight: 800; width: 100%; outline: none; }
+.scorciatoie { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.scorciatoie button { border: 1px solid var(--linea); background: #fff; border-radius: 999px; padding: .2em .8em; font-size: .88rem; cursor: pointer; }
+.scorciatoie button:hover { border-color: var(--inchiostro); }
+.spunta { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: .96rem; cursor: pointer; }
+.spunta input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--inchiostro); flex: none; }
+.spunta small { display: block; color: var(--tenue); font-size: .86rem; }
+.campo-piccolo { margin-top: 12px; }
+.campo-piccolo label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: 4px; }
+.campo-piccolo .euro input { font-size: 1.05rem; padding: 9px 12px 9px 4px; }
+
+/* scontrino */
+.scontrino { position: sticky; top: 16px; }
+.carta-scontrino { background: var(--foglio); border-radius: 12px 12px 0 0; padding: 22px 22px 18px; box-shadow: 0 1px 0 var(--linea), 0 18px 40px -24px rgba(20, 35, 43, .45); position: relative; }
+.carta-scontrino::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: linear-gradient(-45deg, transparent 8px, var(--foglio) 0) 0 0 / 16px 12px repeat-x, linear-gradient(45deg, transparent 8px, var(--foglio) 0) 0 0 / 16px 12px repeat-x; filter: drop-shadow(0 2px 1px rgba(20, 35, 43, .08)); }
+.su-cento { font-size: 1.05rem; margin: 0 0 4px; color: #34454c; }
+.grande { font-size: clamp(3.2rem, 7vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--tuoi); margin: 0 0 12px; }
+.grande small { font-size: .34em; font-weight: 600; color: var(--inchiostro); letter-spacing: 0; margin-left: 6px; }
+.barra { display: flex; height: 30px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--carta); }
+.barra i { display: block; height: 100%; transition: width .35s cubic-bezier(.3,.7,.2,1); min-width: 0; }
+.barra .b-tuoi { background: var(--tuoi); } .barra .b-contributi { background: var(--contributi); } .barra .b-tasse { background: var(--tasse); }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .86rem; margin: 8px 0 16px; color: #34454c; }
+.legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+.righe { border-top: 1.5px dashed var(--linea); padding-top: 10px; margin: 0; }
+.righe div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.righe dt { color: #34454c; } .righe dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.righe .tot { border-top: 1.5px dashed var(--linea); margin-top: 6px; padding-top: 10px; font-size: 1.12rem; }
+.righe .tot dt, .righe .tot dd { font-weight: 800; color: var(--inchiostro); }
+.righe .c-contributi dd { color: var(--contributi); } .righe .c-tasse dd { color: var(--tasse); }
+.salvadanaio { margin-top: 14px; background: #f0f5f3; border-radius: 10px; padding: 12px 14px; font-size: .97rem; }
+.salvadanaio b { font-size: 1.15rem; }
+.avvisi { display: grid; gap: 8px; margin-top: 12px; }
+.avvisi p { margin: 0; padding: 10px 12px; border-radius: 8px; font-size: .92rem; background: #fff6d6; border: 1px solid #ecd27a; }
+.avvisi p.grave { background: #fdebe5; border-color: #efb19c; }
+.azioni { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: .4em; min-height: 42px; padding: .4em 1em; border-radius: 8px; border: 1.5px solid var(--inchiostro); background: var(--inchiostro); color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; font-size: .95rem; }
+.btn.chiaro { background: transparent; color: var(--inchiostro); }
+
+/* sezioni sotto */
+.sotto { margin: 56px 0 0; display: grid; gap: 40px; }
+.sotto h2 { font-size: 1.5rem; margin: 0 0 6px; font-weight: 800; letter-spacing: -.01em; }
+.sotto .lead { margin: 0 0 16px; color: #34454c; max-width: 70ch; }
+table { width: 100%; border-collapse: collapse; background: var(--foglio); border-radius: 12px; overflow: hidden; border: 1px solid var(--linea); }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--linea); font-size: .96rem; vertical-align: top; }
+th { background: #e6ece9; font-weight: 700; }
+td.num { text-align: right; white-space: nowrap; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td small { display: block; color: var(--tenue); font-size: .84rem; }
+.passaggi { counter-reset: p; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.passaggi li { counter-increment: p; background: var(--foglio); border: 1px solid var(--linea); border-radius: 10px; padding: 12px 14px 12px 54px; position: relative; }
+.passaggi li::before { content: counter(p); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--inchiostro); color: #fff; display: grid; place-items: center; font-size: .82rem; font-weight: 700; }
+.passaggi .formula { display: block; margin-top: 4px; color: #34454c; }
+.passaggi .formula b { color: var(--inchiostro); }
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.riquadro { background: var(--foglio); border: 1px solid var(--linea); border-radius: 12px; padding: 18px 20px; }
+.riquadro h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.riquadro ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.fonti li { margin-bottom: 4px; }
+.piede { border-top: 1px solid var(--linea); margin-top: 50px; padding: 22px 0 44px; color: var(--tenue); font-size: .9rem; }
+
+@media (max-width: 960px) {
+  .lavoro { grid-template-columns: minmax(0, 1fr); }
+  .scontrino { position: static; order: -1; }
+  .due { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .domanda { padding: 16px 14px; }
+  .domanda .aiuto, .domanda .corpo { margin-left: 0; }
+  .testata .scaffale { display: none; }
+  th, td { padding: 8px 10px; font-size: .9rem; }
+}
+@media print {
+  .patto, .domande, .azioni, .testata .scaffale, .piede, .scorciatoie { display: none !important; }
+  body { background: #fff; }
+  .lavoro { grid-template-columns: 1fr; }
+  .scontrino { position: static; }
+  .carta-scontrino { box-shadow: none; border: 1px solid var(--linea); }
+  .sotto { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .barra i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="patto"><div class="contenitore"><p><b>È una stima per orientarti, non un conto ufficiale.</b> Non sostituisce un commercialista né un CAF: prima di pagare, fai sempre controllare. Regole aggiornate a dicembre 2026, per i redditi del 2026.</p></div></div>
+<div class="contenitore">
+  <header class="testata">
+    <a class="logo" href="./"><img src="icona.svg" alt="">Stima Forfettario</a>
+    <a class="scaffale" href="https://freeshelf-it.github.io/">un programma di FreeShelf</a>
+  </header>
+
+  <section class="intro">
+    <h1>Quanto ti resta, davvero, con la partita IVA forfettaria.</h1>
+    <p>Rispondi a cinque domande: vedi subito imposta, contributi INPS, quanto mettere da parte ogni mese e quando si paga. Ogni numero ha il suo calcolo e la sua fonte.</p>
+  </section>
+
+  <div class="lavoro">
+    <form class="domande" id="domande" onsubmit="return false" aria-label="Le tue risposte">
+      <section class="domanda">
+        <h2><span class="n">1</span>Che lavoro fai?</h2>
+        <p class="aiuto">Conta il tuo codice ATECO: lo trovi nel certificato di apertura della partita IVA o nel cassetto fiscale dell'Agenzia delle Entrate.</p>
+        <div class="corpo">
+          <div class="opzioni" id="attivita-principali"></div>
+          <details class="altre-attivita"><summary>Altre attività (commercio, ristorazione, ambulanti…)</summary><div class="opzioni" id="attivita-altre"></div></details>
+        </div>
+      </section>
+
+      <section class="domanda">
+        <h2><span class="n">2</span>Quanto incassi in un anno?</h2>
+        <p class="aiuto">Conta i soldi davvero incassati nel 2026, non le fatture emesse e non ancora pagate. Nel forfettario non si aggiunge l'IVA.</p>
+        <div class="corpo">
+          <div class="euro"><span>€</span><input id="ricavi" inputmode="numeric" autocomplete="off" aria-label="Incassi dell'anno in euro" value="30.000"></div>
+          <div class="scorciatoie" id="scorciatoie">
+            <button type="button" data-v="12000">12.000</button><button type="button" data-v="20000">20.000</button><button type="button" data-v="30000">30.000</button><button type="button" data-v="45000">45.000</button><button type="button" data-v="60000">60.000</button><button type="button" data-v="85000">85.000</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="domanda">
+        <h2><span class="n">3</span>Dove versi i contributi per la pensione?</h2>
+        <p class="aiuto">Chi non ha un albo con cassa propria di solito versa alla Gestione separata INPS. Chi è iscritto alla Camera di commercio come artigiano o commerciante versa alla gestione artigiani o commercianti.</p>
+        <div class="corpo">
+          <div class="opzioni" id="contributi">
+            <label class="opzione"><input type="radio" name="contributi" value="gs"><span><b>Gestione separata INPS</b><small>liberi professionisti senza cassa: consulenti, grafici, formatori, informatici…</small></span><span class="pct">26,07%</span></label>
+            <label class="opzione"><input type="radio" name="contributi" value="artigiani"><span><b>INPS Artigiani</b><small>iscritti all'albo delle imprese artigiane: edili, idraulici, parrucchieri, estetiste…</small></span><span class="pct">24%</span></label>
+            <label class="opzione"><input type="radio" name="contributi" value="commercianti"><span><b>INPS Commercianti</b><small>negozi, e-commerce, agenti di commercio, bar e ristoranti…</small></span><span class="pct">24,48%</span></label>
+            <label class="opzione"><input type="radio" name="contributi" value="cassa"><span><b>Una cassa professionale</b><small>avvocati, ingegneri, architetti, medici, commercialisti, psicologi con cassa…</small></span><span class="pct">a parte</span></label>
+          </div>
+          <label class="spunta" id="riga-altra"><input type="checkbox" id="altra-copertura"><span>Ho già un'altra pensione obbligatoria: sono anche dipendente o pensionato<small>Nella Gestione separata l'aliquota scende al 24%.</small></span></label>
+          <label class="spunta" id="riga-35"><input type="checkbox" id="riduzione35"><span>Ho chiesto all'INPS la riduzione del 35% per i forfettari<small>Va chiesta entro il 28 febbraio. Si paga meno, ma si matura anche meno pensione.</small></span></label>
+          <div class="campo-piccolo" id="riga-cassa"><label for="cassa">Quanto versi alla tua cassa in un anno?</label><div class="euro"><span>€</span><input id="cassa" inputmode="numeric" autocomplete="off" value="0"></div></div>
+        </div>
+      </section>
+
+      <section class="domanda">
+        <h2><span class="n">4</span>Hai diritto all'imposta al 5%?</h2>
+        <p class="aiuto">Per i primi cinque anni l'imposta scende dal 15% al 5% se: l'attività è nuova, nei tre anni prima non hai avuto un'attività d'impresa o professionale, e non continui un lavoro che facevi da dipendente (salvo il praticantato).</p>
+        <div class="corpo opzioni" id="aliquota">
+          <label class="opzione"><input type="radio" name="aliquota" value="5"><span><b>Sì, sono nei primi 5 anni e ho i requisiti</b></span><span class="pct">5%</span></label>
+          <label class="opzione"><input type="radio" name="aliquota" value="15"><span><b>No, oppure non ne sono sicuro</b><small>Nel dubbio la stima usa il 15%, così non ti sorprende al ribasso.</small></span><span class="pct">15%</span></label>
+        </div>
+      </section>
+
+      <section class="domanda">
+        <h2><span class="n">5</span>È il tuo primo anno con la partita IVA?</h2>
+        <p class="aiuto">Cambia quando si paga: il primo anno quasi tutto arriva insieme a giugno dell'anno dopo.</p>
+        <div class="corpo opzioni" id="primo">
+          <label class="opzione"><input type="radio" name="primo" value="si"><span><b>Sì, l'ho aperta nel 2026</b></span></label>
+          <label class="opzione"><input type="radio" name="primo" value="no"><span><b>No, ce l'avevo già prima</b><small>La stima suppone che l'anno prima tu abbia incassato più o meno lo stesso.</small></span></label>
+        </div>
+        <div class="corpo">
+          <label class="spunta"><input type="checkbox" id="ha-stipendio"><span>Ho anche uno stipendio o una pensione</span></label>
+          <div class="campo-piccolo nascosto" id="riga-stipendio"><label for="stipendio">Quanto hai preso di stipendio o pensione lordi nel 2025?</label><div class="euro"><span>€</span><input id="stipendio" inputmode="numeric" autocomplete="off" value="0"></div></div>
+        </div>
+      </section>
+    </form>
+
+    <aside class="scontrino" aria-live="polite" aria-label="Il risultato">
+      <div class="carta-scontrino">
+        <p class="su-cento">Su 100 € che incassi, te ne restano</p>
+        <p class="grande" id="r-cento">0<small>€</small></p>
+        <div class="barra" aria-hidden="true"><i class="b-tuoi" id="b-tuoi"></i><i class="b-contributi" id="b-contributi"></i><i class="b-tasse" id="b-tasse"></i></div>
+        <div class="legenda"><span style="--c:var(--tuoi)" id="l-tuoi">Tuoi</span><span style="--c:var(--contributi)" id="l-contributi">Contributi</span><span style="--c:var(--tasse)" id="l-tasse">Imposta</span></div>
+        <dl class="righe">
+          <div><dt>Incassi del 2026</dt><dd id="r-ricavi"></dd></div>
+          <div class="c-contributi"><dt>Contributi INPS</dt><dd id="r-contributi"></dd></div>
+          <div class="c-tasse"><dt id="r-tasse-nome">Imposta sostitutiva</dt><dd id="r-tasse"></dd></div>
+          <div class="tot"><dt>Ti restano nell'anno</dt><dd id="r-netto"></dd></div>
+          <div><dt>cioè al mese, su 12 mesi</dt><dd id="r-netto-mese"></dd></div>
+        </dl>
+        <div class="salvadanaio">Metti da parte <b id="r-mese"></b> ogni mese per imposta e contributi.</div>
+        <div class="avvisi" id="avvisi"></div>
+        <div class="azioni">
+          <a class="btn chiaro" href="#calcolo">Come è calcolato</a>
+          <a class="btn chiaro" href="#scadenze">Quando si paga</a>
+          <button class="btn" type="button" id="stampa">Stampa o salva in PDF</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sotto">
+    <section id="calcolo">
+      <h2>Il calcolo, passo per passo</h2>
+      <p class="lead">Nel forfettario non si tolgono le spese vere: la legge stabilisce quanta parte degli incassi è reddito, in base all'attività. Ecco i tuoi numeri.</p>
+      <ol class="passaggi" id="passaggi"></ol>
+    </section>
+
+    <section id="scadenze">
+      <h2>Quando si paga</h2>
+      <p class="lead" id="scadenze-lead"></p>
+      <table><thead><tr><th>Quando</th><th>Cosa</th><th style="text-align:right">Quanto</th></tr></thead><tbody id="tab-scadenze"></tbody></table>
+      <p class="lead" style="margin-top:10px;font-size:.92rem">I mesi sono quelli abituali: ogni anno lo Stato può spostare le date (nel 2026 il saldo di giugno è slittato al 20 luglio). Gli acconti sono calcolati sull'anno appena chiuso: se l'anno dopo incassi meno, puoi pagarne meno, ma è una scelta da fare con un professionista.</p>
+    </section>
+
+    <section class="due">
+      <div class="riquadro">
+        <h3>Qui serve un professionista o un CAF</h3>
+        <ul>
+          <li>Hai superato o stai per superare 85.000 € di incassi.</li>
+          <li>Fai più attività con coefficienti diversi.</li>
+          <li>Sei iscritto a una cassa professionale (qui inserisci tu i contributi).</li>
+          <li>Hai quote in società, redditi dall'estero o un lavoro dipendente con lo stesso cliente.</li>
+          <li>Sei artigiano o commerciante iscritto nel 2025 e hai chiesto lo sconto del 50% sui contributi per tre anni: non si somma con quello del 35% e qui non è calcolato.</li>
+          <li>Hai aderito al concordato preventivo biennale.</li>
+        </ul>
+      </div>
+      <div class="riquadro">
+        <h3>Da sapere</h3>
+        <ul>
+          <li>I contributi pagati nell'anno si tolgono dal reddito prima di calcolare l'imposta: per questo il primo anno l'imposta è più alta.</li>
+          <li>Sulle fatture sopra 77,47 € va la marca da bollo da 2 €, che di solito si fa pagare al cliente.</li>
+          <li>Per farti aiutare senza spendere molto: i CAF e i patronati hanno spesso tariffe basse per i forfettari, e alcune associazioni di categoria danno consulenza ai soci.</li>
+          <li>I numeri che scrivi restano sul tuo dispositivo: nulla viene inviato o salvato.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>I coefficienti per attività</h2>
+      <p class="lead">Per il 2026 valgono ancora quelli della legge 190/2014, con i codici ATECO 2007, anche se dal 2025 i codici sono cambiati. Se non sai in quale gruppo stai, chiedilo a chi ti ha aperto la partita IVA.</p>
+      <table><thead><tr><th>Attività</th><th>Codici ATECO 2007</th><th style="text-align:right">Reddito</th></tr></thead><tbody id="tab-coeff"></tbody></table>
+    </section>
+
+    <section>
+      <h2>Le fonti</h2>
+      <p class="lead">Tutti i valori vengono da leggi e circolari ufficiali. Se trovi un numero sbagliato o non aggiornato, scrivici su GitHub: lo correggiamo.</p>
+      <ul class="fonti" id="fonti"></ul>
+    </section>
+  </div>
+
+  <footer class="piede">
+    Stima Forfettario è gratuito e open source (licenza MIT) · <a href="https://freeshelf-it.github.io/">FreeShelf</a> · <a href="https://github.com/Freeshelf-it/stima-forfettario">Codice e segnalazioni</a> · Carattere Public Sans (SIL Open Font License). Il programma offre una stima a scopo informativo e non costituisce consulenza fiscale o previdenziale: chi lo ha scritto non risponde di decisioni prese sulla base dei suoi risultati.
+  </footer>
+</div>
+
+<script type="module">
+import { ATTIVITA, FONTI, PARAMETRI as P, calcola, eur } from "./calcolo.js";
+const $ = s => document.querySelector(s);
+const pct = n => (Math.round(n * 100 * 100) / 100).toLocaleString("it-IT") + "%";
+const num = s => +String(s).replace(/[^\d,]/g, "").replace(",", ".") || 0;
+const fmt = n => n ? Math.round(n).toLocaleString("it-IT") : "";
+
+/* attività */
+const opzioneAtt = a => `<label class="opzione"><input type="radio" name="attivita" value="${a.id}"><span><b>${a.nome}</b><small>${a.esempi}</small></span><span class="pct">${Math.round(a.coeff * 100)}%</span></label>`;
+$("#attivita-principali").innerHTML = ATTIVITA.slice(0, 4).map(opzioneAtt).join("");
+$("#attivita-altre").innerHTML = ATTIVITA.slice(4).map(opzioneAtt).join("");
+$("#tab-coeff").innerHTML = ATTIVITA.map(a => `<tr><td>${a.nome}<small>${a.esempi}</small></td><td>${a.ateco}</td><td class="num">${Math.round(a.coeff * 100)}%</td></tr>`).join("");
+$("#fonti").innerHTML = FONTI.map(f => `<li><a href="${f.url}" target="_blank" rel="noopener">${f.nome}</a></li>`).join("");
+
+const scegli = (nome, v) => { const r = document.querySelector(`input[name=${nome}][value="${v}"]`); if (r) r.checked = true; };
+scegli("attivita", "professioni"); scegli("contributi", "gs"); scegli("aliquota", "15"); scegli("primo", "no");
+
+let contributiToccati = false;
+$("#domande").addEventListener("change", e => {
+  if (e.target.name === "attivita" && !contributiToccati) { const a = ATTIVITA.find(x => x.id === e.target.value); scegli("contributi", a.contributi); }
+  if (e.target.name === "contributi") contributiToccati = true;
+  aggiorna();
+});
+for (const id of ["ricavi", "cassa", "stipendio"]) {
+  const el = $("#" + id);
+  el.addEventListener("input", () => { const pos = el.value.length - el.selectionStart; el.value = fmt(num(el.value)); try { el.setSelectionRange(el.value.length - pos, el.value.length - pos); } catch (e) {} aggiorna(); });
+}
+$("#scorciatoie").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#ricavi").value = fmt(+b.dataset.v); aggiorna(); });
+$("#ha-stipendio").addEventListener("change", e => { $("#riga-stipendio").classList.toggle("nascosto", !e.target.checked); if (e.target.checked) $("#altra-copertura").checked = true; aggiorna(); });
+$("#stampa").onclick = () => print();
+
+function dati() {
+  const v = n => document.querySelector(`input[name=${n}]:checked`)?.value;
+  return {
+    attivita: v("attivita"), ricavi: num($("#ricavi").value), contributi: v("contributi"),
+    altraCopertura: $("#altra-copertura").checked, riduzione35: $("#riduzione35").checked, contributiCassa: num($("#cassa").value),
+    avvio: v("aliquota") === "5", primoAnno: v("primo") === "si",
+    redditoDipendente: $("#ha-stipendio").checked ? num($("#stipendio").value) : 0
+  };
+}
+
+function aggiorna() {
+  const d = dati(), r = calcola(d), att = ATTIVITA.find(a => a.id === d.attivita);
+  const c = d.contributi;
+  $("#riga-altra").classList.toggle("nascosto", c !== "gs");
+  $("#riga-35").classList.toggle("nascosto", !(c === "artigiani" || c === "commercianti"));
+  $("#riga-cassa").classList.toggle("nascosto", c !== "cassa");
+
+  // scontrino
+  const tuoi = Math.max(0, Math.round(r.perCento.tuoi));
+  $("#r-cento").innerHTML = `${r.ricavi ? tuoi : "–"}<small>€</small>`;
+  $("#b-tuoi").style.width = r.perCento.tuoi + "%"; $("#b-contributi").style.width = r.perCento.contributi + "%"; $("#b-tasse").style.width = r.perCento.tasse + "%";
+  $("#l-tuoi").textContent = `Tuoi ${Math.round(r.perCento.tuoi)} €`; $("#l-contributi").textContent = `Contributi ${Math.round(r.perCento.contributi)} €`; $("#l-tasse").textContent = `Imposta ${Math.round(r.perCento.tasse)} €`;
+  $("#r-ricavi").textContent = eur(r.ricavi);
+  $("#r-contributi").textContent = "− " + eur(r.contributi.totale);
+  $("#r-tasse-nome").textContent = `Imposta sostitutiva al ${Math.round(r.aliquota * 100)}%`;
+  $("#r-tasse").textContent = "− " + eur(r.imposta);
+  $("#r-netto").textContent = eur(r.netto);
+  $("#r-netto-mese").textContent = eur(r.netto / 12);
+  $("#r-mese").textContent = eur(r.alMese);
+  if (r.ricavi > 0 && r.redditoLordo < P.acMinimale && (c === "artigiani" || c === "commercianti")) r.avvisi.push({ grave: false, testo: `Come artigiano o commerciante paghi comunque i contributi fissi (${eur(r.contributi.fissi)} l'anno), anche se incassi poco.` });
+  $("#avvisi").innerHTML = r.avvisi.map(a => `<p class="${a.grave ? "grave" : ""}">${a.testo}</p>`).join("");
+
+  // passaggi
+  const nomeContr = { gs: "Gestione separata INPS", artigiani: "INPS Artigiani", commercianti: "INPS Commercianti", cassa: "cassa professionale" }[c];
+  let spiegaContr;
+  if (c === "gs") spiegaContr = `${eur(r.contributi.base, 2)} × ${pct(r.contributi.aliquota)} = <b>${eur(r.contributi.totale, 2)}</b>${r.redditoLordo > P.gsMassimale ? ` (oltre ${eur(P.gsMassimale)} di reddito non si paga più)` : ""}`;
+  else if (c === "cassa") spiegaContr = `quanto hai indicato: <b>${eur(r.contributi.totale, 2)}</b>`;
+  else {
+    const k = d.riduzione35 ? " × 65% (riduzione del 35%)" : "";
+    spiegaContr = `quota fissa sul minimale di ${eur(P.acMinimale)}: ${eur(P.acMinimale)} × ${pct(r.contributi.aliquota)}${k} + ${eur(P.acMaternita, 2)} maternità = ${eur(r.contributi.fissi, 2)}`;
+    spiegaContr += r.contributi.eccedenza > 0 ? `; più la parte di reddito oltre il minimale × ${pct(r.contributi.aliquota)}${r.redditoLordo > P.acPrimaFascia ? ` (${pct(r.contributi.aliquota + 0.01)} oltre ${eur(P.acPrimaFascia)})` : ""}${k} = ${eur(r.contributi.eccedenza, 2)}; totale <b>${eur(r.contributi.totale, 2)}</b>` : `; il reddito non supera il minimale, quindi paghi solo questa: <b>${eur(r.contributi.totale, 2)}</b>`;
+  }
+  const spiegaDed = r.comeDedotti === "primo-anno"
+    ? (c === "gs" ? "Il primo anno non hai ancora versato contributi alla Gestione separata (si pagano da giugno dell'anno dopo), quindi non c'è nulla da togliere." : c === "cassa" ? "Si tolgono i contributi versati alla cassa nell'anno." : `Il primo anno hai versato solo le prime tre rate fisse (maggio, agosto, novembre): ${eur(r.dedotti, 2)}.`)
+    : "Si tolgono i contributi versati durante l'anno. La stima suppone che siano uguali a quelli dovuti per l'anno (saldo dell'anno prima più acconti): se il tuo reddito cambia molto da un anno all'altro, la cifra vera è diversa.";
+  $("#passaggi").innerHTML = [
+    `<b>Reddito</b>: gli incassi per il coefficiente della tua attività${att ? ` (${att.nome.toLowerCase()})` : ""}.<span class="formula">${eur(r.ricavi)} × ${Math.round(r.coeff * 100)}% = <b>${eur(r.redditoLordo, 2)}</b></span>`,
+    `<b>Contributi</b> (${nomeContr}), calcolati sul reddito.<span class="formula">${spiegaContr}</span>`,
+    `<b>Contributi da togliere</b> prima dell'imposta.<span class="formula">${spiegaDed} Tolti: <b>${eur(r.dedotti, 2)}</b></span>`,
+    `<b>Imposta sostitutiva</b>: sostituisce IRPEF e addizionali, e non c'è IRAP.<span class="formula">(${eur(r.redditoLordo, 2)} − ${eur(r.dedotti, 2)}) × ${Math.round(r.aliquota * 100)}% = <b>${eur(r.imposta, 2)}</b></span>`,
+    `<b>Ti resta</b>.<span class="formula">${eur(r.ricavi)} − ${eur(r.contributi.totale, 2)} − ${eur(r.imposta, 2)} = <b>${eur(r.netto, 2)}</b>, prima delle spese del tuo lavoro (materiali, telefono, auto…) che nel forfettario non si scaricano.</span>`
+  ].map(x => `<li>${x}</li>`).join("");
+
+  // scadenze
+  $("#scadenze-lead").textContent = d.primoAnno
+    ? "Il primo anno non si pagano acconti: a giugno dell'anno dopo arrivano insieme il saldo di tutto il primo anno e il primo acconto del secondo. Per questo conviene mettere da parte i soldi fin da subito."
+    : "Se incassi più o meno come l'anno prima, i pagamenti si dividono soprattutto tra giugno e novembre.";
+  $("#tab-scadenze").innerHTML = r.scadenze.length ? r.scadenze.map(s => `<tr><td>${s.quando}</td><td>${s.cosa}${s.nota ? `<small>${s.nota}</small>` : ""}</td><td class="num">${eur(s.importo)}</td></tr>`).join("") : `<tr><td colspan="3">Con questi numeri non c'è nulla da pagare.</td></tr>`;
+  window.__stima = { d, r };
+}
+aggiorna();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
